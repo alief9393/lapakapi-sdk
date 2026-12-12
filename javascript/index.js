@@ -60,6 +60,14 @@ export class LapakAPI {
       terbaru: () => g('/kurs'),
       mataUang: (kode, opsi) => g(`/kurs/${e(kode)}`, opsi),
       jisdor: (opsi) => g('/kurs/jisdor', opsi),
+      /** Kurs pajak KMK Kemenkeu yang berlaku pada tanggal (default hari ini) */
+      pajak: (tanggal) => g('/kurs/pajak', { tanggal }),
+      pajakMataUang: (kode, opsi) => g(`/kurs/pajak/${e(kode)}`, opsi),
+    };
+    this.statistik = {
+      indikator: () => g('/statistik'),
+      wilayah: (kode, tahun) => g(`/statistik/${e(kode)}`, { tahun }),
+      peringkat: (opsi) => g('/statistik/peringkat', opsi),
     };
     this.bandara = { cari: (opsi) => g('/bandara', opsi), get: (kode) => g(`/bandara/${e(kode)}`) };
     this.kodeTelepon = { cari: (opsi) => g('/kode-telepon', opsi), get: (kode) => g(`/kode-telepon/${e(kode)}`) };

@@ -3,7 +3,7 @@
 SDK resmi dan contoh pemakaian untuk [Lapak API](https://lapakapi.com): API data referensi Indonesia.
 Satu API key untuk wilayah sampai desa, kode pos, normalisasi alamat, hari libur, jadwal sholat, kalender
 Hijriah & Jawa, KBLI 2025, UMP, kode bank, kurs Bank Indonesia, jumlah penduduk BPS, rumah sakit, kampus,
-sekolah, bandara, plat nomor, dan validasi NIK/NPWP/nomor HP. Semua data memakai kode wilayah Kemendagri.
+sekolah, bandara, plat nomor, statistik daerah BPS (IPM, kemiskinan, pengangguran, PDRB), kurs pajak, dan validasi NIK/NPWP/nomor HP. Semua data memakai kode wilayah Kemendagri.
 
 [![npm](https://img.shields.io/npm/v/lapakapi?label=npm)](https://www.npmjs.com/package/lapakapi)
 [![PyPI](https://img.shields.io/pypi/v/lapakapi?label=PyPI)](https://pypi.org/project/lapakapi/)
@@ -50,6 +50,8 @@ from lapakapi import LapakAPI
 lapak = LapakAPI(api_key="lapak_...")
 print(lapak.libur.cek("2027-03-10")["data"]["hari_kerja"])
 print(lapak.wilayah.anak("36")["data"])  # kabupaten/kota di Banten
+print(lapak.statistik.wilayah("36.71")["data"]["indikator"]["ipm"])  # IPM Kota Tangerang
+print(lapak.kurs.pajak()["data"]["kurs"][0])  # kurs pajak KMK minggu ini
 ```
 
 ### Tanpa SDK

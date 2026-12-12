@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lapakapi"
-version = "0.1.0"
+version = "0.1.1"
 description = "Klien resmi Lapak API: data referensi Indonesia (wilayah, kode pos, libur, jadwal sholat, KBLI, UMP, kurs, penduduk, dan lainnya)."
 readme = "README.md"
 requires-python = ">=3.8"

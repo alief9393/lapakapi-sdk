@@ -6,7 +6,7 @@ import urllib.parse
 import urllib.request
 
 __all__ = ["LapakAPI", "LapakAPIError"]
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 
 class LapakAPIError(Exception):
@@ -66,6 +66,13 @@ class LapakAPI:
             terbaru=lambda: g("/kurs"),
             mata_uang=lambda kode, **o: g("/kurs/" + q(kode), **o),
             jisdor=lambda **o: g("/kurs/jisdor", **o),
+            pajak=lambda tanggal=None: g("/kurs/pajak", tanggal=tanggal),
+            pajak_mata_uang=lambda kode, **o: g("/kurs/pajak/" + q(kode), **o),
+        )
+        self.statistik = _Grup(
+            indikator=lambda: g("/statistik"),
+            wilayah=lambda kode, tahun=None: g("/statistik/" + q(kode), tahun=tahun),
+            peringkat=lambda indikator, **o: g("/statistik/peringkat", indikator=indikator, **o),
         )
         self.bandara = _Grup(cari=lambda **o: g("/bandara", **o), get=lambda k: g("/bandara/" + q(k)))
         self.kode_telepon = _Grup(cari=lambda **o: g("/kode-telepon", **o), get=lambda k: g("/kode-telepon/" + q(k)))

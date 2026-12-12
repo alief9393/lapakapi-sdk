@@ -38,7 +38,19 @@ export declare class LapakAPI {
   ump: { daftar(tahun?: number): Promise<Respons>; provinsi(kode: string, tahun?: number): Promise<Respons> };
   kbli: { cari(opsi?: Q): Promise<Respons>; get(kode: string): Promise<Respons> };
   bank: { daftar(opsi?: Q): Promise<Respons>; get(sandi: string): Promise<Respons> };
-  kurs: { terbaru(): Promise<Respons>; mataUang(kode: string, opsi?: Q): Promise<Respons>; jisdor(opsi?: Q): Promise<Respons> };
+  kurs: {
+    terbaru(): Promise<Respons>;
+    mataUang(kode: string, opsi?: Q): Promise<Respons>;
+    jisdor(opsi?: Q): Promise<Respons>;
+    /** Kurs pajak KMK Kemenkeu yang berlaku pada tanggal (default hari ini) */
+    pajak(tanggal?: string): Promise<Respons>;
+    pajakMataUang(kode: string, opsi?: { tanggal?: string; dari?: string; sampai?: string }): Promise<Respons>;
+  };
+  statistik: {
+    indikator(): Promise<Respons>;
+    wilayah(kode: string, tahun?: number): Promise<Respons>;
+    peringkat(opsi: { indikator: string; tingkat?: 'provinsi' | 'kabupaten_kota'; tahun?: number; provinsi?: string; urut?: 'asc' | 'desc'; limit?: number }): Promise<Respons>;
+  };
   bandara: { cari(opsi?: Q): Promise<Respons>; get(kode: string): Promise<Respons> };
   kodeTelepon: { cari(opsi?: Q): Promise<Respons>; get(kode: string): Promise<Respons> };
   penduduk: { nasional(tahun?: number): Promise<Respons>; wilayah(kode: string, tahun?: number): Promise<Respons> };
