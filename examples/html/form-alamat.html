@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Form alamat dengan Lapak API</title>
+</head>
+<body style="font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px">
+  <h1>Alamat pengiriman</h1>
+  <!-- Buat key publik di lapakapi.com/dashboard dengan domain situs Anda -->
+  <form method="post" action="/simpan-alamat">
+    <label>Nama penerima <input name="nama" required /></label>
+    <div data-lapak-alamat data-key="lapak_pub_KEY_ANDA" data-required></div>
+    <label>Alamat lengkap <textarea name="alamat" required></textarea></label>
+    <button type="submit">Simpan</button>
+  </form>
+  <script src="https://lapakapi.com/widget/alamat.js" defer></script>
+  <script>
+    // Opsional: tanggapi setiap perubahan pilihan
+    document.addEventListener('lapak:alamat', (e) => console.log(e.detail));
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "name": "lapakapi",
+  "version": "0.1.0",
+  "description": "Klien resmi Lapak API: data referensi Indonesia (wilayah, kode pos, libur, jadwal sholat, KBLI, UMP, kurs, penduduk, dan lainnya).",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "indonesia",
+    "wilayah",
+    "kode pos",
+    "hari libur",
+    "jadwal sholat",
+    "kbli",
+    "ump",
+    "api"
+  ],
+  "homepage": "https://lapakapi.com",
+  "license": "MIT",
+  "author": "NVR Code (https://lapakapi.com)",
+  "bugs": {
+    "url": "https://lapakapi.com/kontak"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alief9393/lapakapi-sdk.git",
+    "directory": "javascript"
+  }
+}

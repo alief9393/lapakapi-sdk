@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+python/dist/
+python/build/
+python/*.egg-info/
+__pycache__/
+*.tgz
