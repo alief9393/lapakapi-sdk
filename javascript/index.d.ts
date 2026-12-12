@@ -32,7 +32,10 @@ export declare class LapakAPI {
   sholat(opsi: { kode?: string; lat?: number; lng?: number; tz?: 7 | 8 | 9; elevasi?: number; tanggal?: string; bulan?: string }): Promise<Respons>;
   kalender: { tanggal(tanggal: string): Promise<Respons>; bulan(bulan?: string): Promise<Respons> };
   rumahSakit: { cari(opsi?: Q): Promise<Respons>; get(kode: string): Promise<Respons> };
-  kampus: { cari(opsi?: Q): Promise<Respons>; get(kode: string): Promise<Respons> };
+  kampus: { cari(opsi?: Q): Promise<Respons>; get(kode: string): Promise<Respons>; prodi(kode: string): Promise<Respons> };
+  prodi: { cari(opsi: { q?: string; jenjang?: string; bidang?: string; provinsi?: string; kode_wilayah?: string; kelompok?: string; stem?: boolean; page?: number; limit?: number }): Promise<Respons> };
+  puskesmas: { cari(opsi?: { kode_wilayah?: string; q?: string; jenis?: 'rawat_inap' | 'non_rawat_inap'; wilayah_kerja?: string; page?: number; limit?: number }): Promise<Respons>; get(kode: string): Promise<Respons> };
+  stasiun: { cari(opsi?: { q?: string; provinsi?: string; kode_wilayah?: string; status?: string; wilayah_operasi?: string; page?: number; limit?: number }): Promise<Respons>; get(kode: string): Promise<Respons> };
   sekolah: { cari(opsi?: Q): Promise<Respons>; get(npsn: string): Promise<Respons> };
   validasi: { nik(nik: string): Promise<Respons>; npwp(npwp: string): Promise<Respons>; hp(nomor: string): Promise<Respons> };
   ump: { daftar(tahun?: number): Promise<Respons>; provinsi(kode: string, tahun?: number): Promise<Respons> };

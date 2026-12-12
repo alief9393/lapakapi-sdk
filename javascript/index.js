@@ -46,7 +46,10 @@ export class LapakAPI {
       bulan: (bulan) => g('/kalender', { bulan }),
     };
     this.rumahSakit = { cari: (opsi) => g('/rumah-sakit', opsi), get: (kode) => g(`/rumah-sakit/${e(kode)}`) };
-    this.kampus = { cari: (opsi) => g('/kampus', opsi), get: (kode) => g(`/kampus/${e(kode)}`) };
+    this.kampus = { cari: (opsi) => g('/kampus', opsi), get: (kode) => g(`/kampus/${e(kode)}`), prodi: (kode) => g(`/kampus/${e(kode)}/prodi`) };
+    this.prodi = { cari: (opsi) => g('/prodi', opsi) };
+    this.puskesmas = { cari: (opsi) => g('/puskesmas', opsi), get: (kode) => g(`/puskesmas/${e(kode)}`) };
+    this.stasiun = { cari: (opsi) => g('/stasiun', opsi), get: (kode) => g(`/stasiun/${e(kode)}`) };
     this.sekolah = { cari: (opsi) => g('/sekolah', opsi), get: (npsn) => g(`/sekolah/${e(npsn)}`) };
     this.validasi = {
       nik: (nik) => this.post('/validasi/nik', { nik }),

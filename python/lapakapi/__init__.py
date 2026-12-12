@@ -52,7 +52,10 @@ class LapakAPI:
         )
         self.kalender = _Grup(tanggal=lambda t: g("/kalender/" + q(t)), bulan=lambda b=None: g("/kalender", bulan=b))
         self.rumah_sakit = _Grup(cari=lambda **o: g("/rumah-sakit", **o), get=lambda k: g("/rumah-sakit/" + q(k)))
-        self.kampus = _Grup(cari=lambda **o: g("/kampus", **o), get=lambda k: g("/kampus/" + q(k)))
+        self.kampus = _Grup(cari=lambda **o: g("/kampus", **o), get=lambda k: g("/kampus/" + q(k)), prodi=lambda k: g("/kampus/" + q(k) + "/prodi"))
+        self.prodi = _Grup(cari=lambda **o: g("/prodi", **o))
+        self.puskesmas = _Grup(cari=lambda **o: g("/puskesmas", **o), get=lambda k: g("/puskesmas/" + q(k)))
+        self.stasiun = _Grup(cari=lambda **o: g("/stasiun", **o), get=lambda k: g("/stasiun/" + q(k)))
         self.sekolah = _Grup(cari=lambda **o: g("/sekolah", **o), get=lambda npsn: g("/sekolah/" + q(npsn)))
         self.validasi = _Grup(
             nik=lambda nik: self.post("/validasi/nik", {"nik": nik}),
